@@ -1,18 +1,17 @@
 ## Matthew Levorson
 
-Security engineer at a managed service provider, focused on Microsoft 365 and
-Entra ID security, email authentication, and incident response. I also run
-[NextLayerSec](https://nextlayersec.io), which assesses Microsoft 365 and email
-security for small and mid-sized organizations.
+Security engineer at a managed service provider, specializing in Microsoft 365
+and Entra ID security, email authentication, and incident response.
 
-[Project write-ups](https://mattlevorson.com) · [LinkedIn](https://linkedin.com/in/matthewlevorson)
+[Portfolio](https://mattlevorson.com) · [LinkedIn](https://linkedin.com/in/matthewlevorson) · [NextLayerSec](https://nextlayersec.io)
 
 ### Selected work
 
 - **[Entra passkey readiness assessment](https://github.com/Blackvectra/entra-passkey-readiness)**\
-  Read-only PowerShell 7 assessment of which users depend on Microsoft-provided
-  SMS and voice MFA, which Entra ID retires from February 2027, and which already
-  have a passkey. Every Graph call is a GET.
+  Read-only PowerShell 7 tool that finds which users still rely on SMS or voice
+  MFA and which already have a passkey, ahead of Entra ID retiring
+  Microsoft-provided SMS and voice authentication from February 2027. Every
+  Graph call is a GET.
 - **[Email security on a domain I run](https://github.com/Blackvectra/nextlayersec-email-security)**\
   SPF, DKIM, DMARC at `p=reject`, MTA-STS in enforce mode with TLS-RPT, and
   DNSSEC with DANE, with the published records and validation output.

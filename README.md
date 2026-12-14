@@ -1,76 +1,46 @@
-<p align="center">
-  <img src="branding/logo.svg" alt="NextLayerSec" width="360"/>
-</p>
+## Matthew Levorson
 
-<h2 align="center">Matthew Levorson</h2>
+Security engineer at a managed service provider, securing identity, endpoint,
+and email across 35 Microsoft 365 client tenants. I roll out and tune the
+controls, investigate detections, and build tooling that verifies what is
+actually enforced.
 
-<p align="center">
-  <i>Security Engineer &mdash; Blue Team &middot; Email Security &middot; Microsoft 365 Hardening</i>
-</p>
+[Portfolio](https://mattlevorson.com) · [LinkedIn](https://www.linkedin.com/in/matthew-l-116776227)
 
-<p align="center">
-  <a href="https://nextlayersec.io">nextlayersec.io</a>
-  &nbsp;&middot;&nbsp;
-  <a href="https://linkedin.com/in/matthewlevorson">LinkedIn</a>
-</p>
+### Selected work
 
-<br>
+- **[Hybrid identity lab: Active Directory to Microsoft Entra ID](https://github.com/Blackvectra/hybrid-identity-lab)**\
+  VMware lab connecting on-premises Active Directory to Entra ID with Entra
+  Connect Sync. Tests password hash sync, self-service password reset with
+  writeback, and Kerberos Seamless SSO from the user side, with an evidence
+  register that separates captured results from operator-confirmed ones.
+- **[Email security build on my own domain](https://github.com/Blackvectra/nextlayersec-email-security)**\
+  SPF, DKIM, DMARC at `p=reject` with strict alignment, MTA-STS in enforce mode
+  with TLS-RPT, and DNSSEC with DANE on Exchange Online, written up as a
+  repeatable framework with the records, the PowerShell, and the validation
+  output.
+- **[Entra SMS and voice retirement and passkey readiness assessment](https://github.com/Blackvectra/entra-passkey-readiness)**\
+  Read-only PowerShell 7 assessment that finds which Entra ID users are exposed
+  to the retirement of Microsoft-provided SMS and voice authentication, starting
+  February 2027, and which already have a passkey. Every Microsoft Graph call is
+  a GET.
 
-### About
+Each project has a full write-up on [mattlevorson.com](https://mattlevorson.com/projects/),
+linked to the evidence in its repository.
 
-Independent security consultant. Email authentication, identity hardening, and
-Microsoft 365 defense for small and mid-market organizations. Production-validated
-controls aligned to NIST SP 800-53 and CIS Controls v8.
+### Technical focus
 
-### Selected Work
+- **Identity:** Entra ID · Conditional Access · MFA and passwordless · Privileged Identity Management
+- **Endpoint:** Intune · Microsoft Defender for Endpoint · Attack Surface Reduction
+- **Email:** Exchange Online · SPF · DKIM · DMARC · MTA-STS · TLS-RPT · DNSSEC · DANE
+- **Detection and response:** Microsoft Defender · Cortex XDR
+- **Automation:** PowerShell 7 · Microsoft Graph · Pester
+- **Frameworks:** NIST SP 800-53 · CIS Controls · CISA SCuBA · HIPAA Security Rule
 
-<table>
-<tr>
-<td valign="top" width="50%">
+### Certifications
 
-**[NextLayerSec Assessment](https://github.com/Blackvectra/nextlayersec-assessment)**
-
-Microsoft 365 security assessment toolkit built for independent consulting engagements.
-
-</td>
-<td valign="top" width="50%">
-
-**[Email Security Framework](https://github.com/Blackvectra/nextlayersec-email-security)**
-
-End-to-end SPF, DKIM, DMARC, MTA-STS, and DNSSEC deployment for Microsoft 365 tenants.
-
-</td>
-</tr>
-<tr>
-<td valign="top" width="50%">
-
-**[Entra Passkey Readiness](https://github.com/Blackvectra/entra-passkey-readiness)**
-
-Assessment tooling for phishing-resistant authentication rollout across Entra ID tenants.
-
-</td>
-<td valign="top" width="50%">
-
-**[Blue Team Playbooks](https://github.com/Blackvectra/nextlayersec-guides)**
-
-Detection workflows, threat intelligence documentation, purple team lab guidance.
-
-</td>
-</tr>
-</table>
-
-### Tech Stack
-
-<sub>
-<b>Identity &amp; Tenant</b> &middot; Microsoft Entra ID &middot; Conditional Access &middot; Microsoft 365 Defender &middot; Intune<br>
-<b>Email Security</b> &middot; SPF &middot; DKIM &middot; DMARC &middot; MTA-STS &middot; DNSSEC<br>
-<b>Detection &amp; Response</b> &middot; KQL &middot; Microsoft Sentinel &middot; MITRE ATT&amp;CK<br>
-<b>Automation</b> &middot; PowerShell &middot; Microsoft Graph API<br>
-<b>Frameworks</b> &middot; NIST CSF 2.0 &middot; NIST SP 800-53 &middot; CIS Controls v8 &middot; ISO/IEC 27001
-</sub>
-
-### Principles
-
-- Assume compromise; design for survivability.
-- Production-validated controls over lab posture.
-- Documentation is part of the control.
+[Microsoft SC-900](https://learn.microsoft.com/api/credentials/share/en-us/LevorsonMatthew-4235/8B1E20D7F90F7D4A?sharingId=F7EE74BFABDEEC7B) ·
+[CompTIA PenTest+](https://www.credly.com/badges/1a42e7fc-9311-4973-88c8-8d695a88ee65) ·
+[CompTIA CySA+](https://www.credly.com/badges/47c5c89d-18aa-41e3-8d9b-02f7a3944119) ·
+[CompTIA Security+](https://www.credly.com/badges/71b5d8a6-a3ec-4847-974a-83f28655862e) ·
+[Full list](https://mattlevorson.com/certifications/)

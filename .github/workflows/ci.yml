@@ -39,13 +39,31 @@ jobs:
         env:
           DENYLIST: ${{ secrets.REDACTION_DENYLIST }}
         run: |
-          if [ -z "$DENYLIST" ]; then
-            echo "::error::REDACTION_DENYLIST secret is not set, so employer and client names are unchecked. Add it under Settings > Secrets and variables > Actions."
+          deny="$RUNNER_TEMP/deny.txt"
+          # Normalise the secret before using it as fixed-string patterns: a
+          # stray \r (CRLF line endings) or trailing space would make a pattern
+          # unmatchable, and the job would pass without checking that name.
+          printf '%s\n' "${DENYLIST:-}" | tr -d '\r' \
+            | sed -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//' -e '/^$/d' > "$deny"
+          if [ ! -s "$deny" ]; then
+            echo "::error::REDACTION_DENYLIST secret is not set or has no entries, so employer and client names are unchecked. Add it under Settings > Secrets and variables > Actions."
             exit 1
           fi
-          printf '%s\n' "$DENYLIST" | sed '/^[[:space:]]*$/d' > "$RUNNER_TEMP/deny.txt"
+          # Decide on git grep's output and exit status separately: 1 means no
+          # match, anything above 1 means the scan did not complete. Binary
+          # files are searched too, so image or PDF metadata is covered.
           # -l lists matching files only, so secret values never reach the log.
-          if git ls-files -z | xargs -0 grep -i -F -f "$RUNNER_TEMP/deny.txt" -l; then
+          set +e
+          matches=$(git grep -i -l -F -f "$deny")
+          status=$?
+          set -e
+          if [ "$status" -gt 1 ]; then
+            echo "::error::git grep exited $status, so the scan did not complete."
+            exit 1
+          fi
+          if [ -n "$matches" ]; then
+            printf '%s\n' "$matches"
             echo "::error::Files above contain a denylisted identifier. Replace it or move it out of the public repository."
             exit 1
           fi
+          echo "redaction: $(wc -l < "$deny") denylisted identifier(s), none found in $(git ls-files | wc -l) tracked files."

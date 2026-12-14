@@ -3,7 +3,7 @@
 Security engineer at a managed service provider, specializing in Microsoft 365
 and Entra ID security, email authentication, and incident response.
 
-[Portfolio](https://mattlevorson.com) · [LinkedIn](https://linkedin.com/in/matthewlevorson) · [NextLayerSec](https://nextlayersec.io)
+[Portfolio](https://mattlevorson.com) · [LinkedIn](https://linkedin.com/in/matthewlevorson)
 
 ### Selected work
 
